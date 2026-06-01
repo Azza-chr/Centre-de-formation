@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Line?>
+
+<BorderPane xmlns="http://javafx.com/javafx" 
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Controller.EtudiantController"
+            prefHeight="600" prefWidth="600"
+            style="-fx-background-color: #f8fafc;">
+
+ 
+    <top>
+        <VBox spacing="0">
+          
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #1e3a5f; -fx-padding: 15 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);">
+                <Button fx:id="btnRetour" 
+        onAction="#handleRetourDashboard"
+        style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 20; -fx-border-width: 0; -fx-background-radius: 6; -fx-cursor: hand;" 
+        text="← Retour" />
+                
+                <Separator orientation="VERTICAL" style="-fx-background-color: rgba(255,255,255,0.2); -fx-pref-width: 1; -fx-pref-height: 30;" />
+                
+                <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" text="Gestion des Étudiant" />
+                
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+            
+           
+            <HBox spacing="0" alignment="CENTER" style="-fx-background-color: white; -fx-padding: 0;">
+                <Button fx:id="btnGestionFormateurs" 
+                        onAction="#handleGestionFormateurs"
+                        text="Formateurs" 
+                        style="-fx-background-color: white; -fx-text-fill: #7f8c8d; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 16 40; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0; -fx-background-radius: 0; -fx-cursor: hand;"/>
+                
+                <Button fx:id="btnGestionEtudiants"
+                        text="Étudiants" 
+                        style="-fx-background-color: white; -fx-text-fill: #34495e; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 16 40; -fx-border-width: 0 0 3 0; -fx-border-color: #D4AF37; -fx-background-radius: 0; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+ 
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            
+          
+            <HBox spacing="12" alignment="CENTER">
+                <HBox spacing="12" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #e0e0e0; -fx-border-radius: 8; -fx-border-width: 1;">
+                    <Label text="🔍" style="-fx-font-size: 16px;"/>
+                    <TextField fx:id="searchField" 
+                              promptText="Rechercher par nom, CIN, niveau, filière..." 
+                              HBox.hgrow="ALWAYS"
+                              style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 12px; -fx-prompt-text-fill: #95a5a6;"/>
+                </HBox>
+                
+                <Button fx:id="btnAjouterEtudiant" 
+                        text="➕ Ajouter" 
+                        onAction="#handleAjouterEtudiant"
+                        style="-fx-background-color: #D4AF37; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 12 20; -fx-cursor: hand; -fx-background-radius: 8;">
+                    <tooltip>
+                        <Tooltip text="Ajouter un étudiant"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+
+           
+            <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 1; -fx-border-radius: 10; -fx-padding: 0;">
+                
+               
+                <HBox style="-fx-background-color: #1e3a5f; -fx-padding: 12 15; -fx-background-radius: 10 10 0 0;">
+                    <Label text="Nom Complet" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 100; -fx-max-width: 100;"/>
+                    <Label text="CIN" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                    <Label text="Téléphone" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                    <Label text="Email" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                    <Label text="Niveau" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                    <Label text="Filière" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 90; -fx-max-width: 90;"/>
+                    <Label text="Moyenne" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-min-width: 60; -fx-max-width: 60;"/>
+                    <Label text="Actions" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER;"/>
+                </HBox>
+
+                
+                <ScrollPane fitToWidth="true" prefHeight="365" style="-fx-background-color: white; -fx-background: white;">
+                    <VBox fx:id="etudiantsContainer" spacing="0">
+                        
+                        
+                        <HBox style="-fx-background-color: #f8f9fa; -fx-padding: 14 15; -fx-border-color: #e8e8e8; -fx-border-width: 0 0 1 0;">
+                            <Label text="Aymen Slimani" style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-min-width: 100; -fx-max-width: 100;"/>
+                            <Label text="11223344" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                            <Label text="55 667 788" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                            <Label text="aymen@student.tn" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                            <Label text="L1" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                            <Label text="Développement" style="-fx-text-fill: #D4AF37; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 90; -fx-max-width: 90; -fx-background-color: #FFF9E6; -fx-padding: 4 10; -fx-background-radius: 5; -fx-alignment: CENTER;"/>
+                            <Label text="16.50" style="-fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 60; -fx-max-width: 60;"/>
+                            <HBox spacing="6" alignment="CENTER">
+                                <Button text="✏️" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                                <Button text="🗑️" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                            </HBox>
+                        </HBox>
+
+                        
+                        <HBox style="-fx-background-color: white; -fx-padding: 14 15; -fx-border-color: #e8e8e8; -fx-border-width: 0 0 1 0;">
+                            <Label text="Ines Hamdi" style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-min-width: 100; -fx-max-width: 100;"/>
+                            <Label text="22334455" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                            <Label text="56 778 899" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                            <Label text="ines@student.tn" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                            <Label text="L1" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                            <Label text="Design" style="-fx-text-fill: #D4AF37; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 90; -fx-max-width: 90; -fx-background-color: #FFF9E6; -fx-padding: 4 10; -fx-background-radius: 5; -fx-alignment: CENTER;"/>
+                            <Label text="14.20" style="-fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 60; -fx-max-width: 60;"/>
+                            <HBox spacing="6" alignment="CENTER">
+                                <Button text="✏️" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                                <Button text="🗑️" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                            </HBox>
+                        </HBox>
+
+                   
+                        <HBox style="-fx-background-color: #f8f9fa; -fx-padding: 14 15; -fx-border-color: #e8e8e8; -fx-border-width: 0 0 1 0;">
+                            <Label text="Youssef Kacem" style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-min-width: 100; -fx-max-width: 100;"/>
+                            <Label text="33445566" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                            <Label text="52 889 900" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                            <Label text="youssef@student.tn" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                            <Label text="L2" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                            <Label text="Réseaux" style="-fx-text-fill: #D4AF37; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 90; -fx-max-width: 90; -fx-background-color: #FFF9E6; -fx-padding: 4 10; -fx-background-radius: 5; -fx-alignment: CENTER;"/>
+                            <Label text="13.80" style="-fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 60; -fx-max-width: 60;"/>
+                            <HBox spacing="6" alignment="CENTER">
+                                <Button text="✏️" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                                <Button text="🗑️" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                            </HBox>
+                        </HBox>
+
+                       
+                        <HBox style="-fx-background-color: white; -fx-padding: 14 15; -fx-border-color: #e8e8e8; -fx-border-width: 0 0 1 0;">
+                            <Label text="Amira Mejri" style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-min-width: 100; -fx-max-width: 100;"/>
+                            <Label text="44556677" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                            <Label text="54 990 011" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                            <Label text="amira@student.tn" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                            <Label text="L1" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                            <Label text="Marketing" style="-fx-text-fill: #D4AF37; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 90; -fx-max-width: 90; -fx-background-color: #FFF9E6; -fx-padding: 4 10; -fx-background-radius: 5; -fx-alignment: CENTER;"/>
+                            <Label text="15.00" style="-fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 60; -fx-max-width: 60;"/>
+                            <HBox spacing="6" alignment="CENTER">
+                                <Button text="✏️" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                                <Button text="🗑️" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                            </HBox>
+                        </HBox>
+
+                       
+                        <HBox style="-fx-background-color: #f8f9fa; -fx-padding: 14 15; -fx-border-color: #e8e8e8; -fx-border-width: 0 0 1 0;">
+                            <Label text="Malek Zaouali" style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-min-width: 100; -fx-max-width: 100;"/>
+                            <Label text="55667788" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                            <Label text="50 011 122" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                            <Label text="malek@student.tn" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                            <Label text="L2" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                            <Label text="Gestion" style="-fx-text-fill: #D4AF37; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 90; -fx-max-width: 90; -fx-background-color: #FFF9E6; -fx-padding: 4 10; -fx-background-radius: 5; -fx-alignment: CENTER;"/>
+                            <Label text="12.50" style="-fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 60; -fx-max-width: 60;"/>
+                            <HBox spacing="6" alignment="CENTER">
+                                <Button text="✏️" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                                <Button text="🗑️" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                            </HBox>
+                        </HBox>
+
+                       
+                        <HBox style="-fx-background-color: white; -fx-padding: 14 15;">
+                            <Label text="Salma Bouaziz" style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-min-width: 100; -fx-max-width: 100;"/>
+                            <Label text="66778899" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 70; -fx-max-width: 70;"/>
+                            <Label text="51 122 233" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 80; -fx-max-width: 80;"/>
+                            <Label text="salma@student.tn" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 130; -fx-max-width: 130;"/>
+                            <Label text="L3" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px; -fx-min-width: 50; -fx-max-width: 50;"/>
+                            <Label text="Langues" style="-fx-text-fill: #D4AF37; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 90; -fx-max-width: 90; -fx-background-color: #FFF9E6; -fx-padding: 4 10; -fx-background-radius: 5; -fx-alignment: CENTER;"/>
+                            <Label text="17.30" style="-fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-min-width: 60; -fx-max-width: 60;"/>
+                            <HBox spacing="6" alignment="CENTER">
+                                <Button text="✏️" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                                <Button text="🗑️" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 6 12; -fx-cursor: hand; -fx-background-radius: 5;"/>
+                            </HBox>
+                        </HBox>
+
+                    </VBox>
+                </ScrollPane>
+
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

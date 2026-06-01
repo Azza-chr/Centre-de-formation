@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:id="mainBorderPane"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="Controller.DashboardController"
+            style="-fx-background-color: #f8f9fc;"
+            prefWidth="600"
+            prefHeight="600">
+    
+    
+    <left>
+        <VBox spacing="0.0" prefWidth="230" style="-fx-background-color: #0D1B3D;">
+       
+            <VBox alignment="CENTER" spacing="20.0" style="-fx-padding: 40 20 30 20;"></VBox>
+       
+            <VBox alignment="CENTER" spacing="12.0" style="-fx-padding: 0 20 25 20;">
+                <Circle radius="42.0" fill="#D4AF37" stroke="WHITE" strokeWidth="3.0"/>
+                <Label text="JOHN DOE" style="-fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-letter-spacing: 2;"/>
+                <Label text="Administrateur" style="-fx-text-fill: rgba(255, 255, 255, 0.8); -fx-font-size: 11px; -fx-letter-spacing: 1;"/>
+            </VBox>
+       
+            <VBox spacing="8.0" style="-fx-padding: 10 15;">
+                <Label text="MENU" style="-fx-text-fill: rgba(212, 175, 55, 0.6); -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 2; -fx-padding: 0 8 5 8;"/>
+           
+                <Button fx:id="btnTableauDeBord" text="  Tableau de Bord" style="-fx-background-color: linear-gradient(to right, #D4AF37, #f59e0b); -fx-text-fill: #0D1B3D; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 8; -fx-alignment: CENTER_LEFT; -fx-effect: dropshadow(gaussian, rgba(212,175,55,0.4), 8, 0, 0, 2);" prefWidth="250.0"/>
+           
+                <Button fx:id="btnRessourcesHumaines" text="  Ressources Humaines" onAction="#handleRessourcesHumaines" style="-fx-background-color: rgba(255, 255, 255, 0.05); -fx-text-fill: rgba(255, 255, 255, 0.85); -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 8; -fx-alignment: CENTER_LEFT;" prefWidth="250.0"/>
+           
+                <Button fx:id="btnRessourcesFinancieres" text="  Ressources Financieres" onAction="#handleRessourcesFinancieres" style="-fx-background-color: rgba(255, 255, 255, 0.05); -fx-text-fill: rgba(255, 255, 255, 0.85); -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 8; -fx-alignment: CENTER_LEFT;" prefWidth="250.0"/>
+           
+                <Button fx:id="btnRessourcesPedagogiques" text="  Ressources Pedagogiques" onAction="#handleRessourcesPedagogiques" style="-fx-background-color: rgba(255, 255, 255, 0.05); -fx-text-fill: rgba(255, 255, 255, 0.85); -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 8; -fx-alignment: CENTER_LEFT;" prefWidth="250.0"/>
+           
+                <Button fx:id="btnEmploiTemps" text="  Emploi du Temps" onAction="#handleEmploiTemps" style="-fx-background-color: rgba(255, 255, 255, 0.05); -fx-text-fill: rgba(255, 255, 255, 0.85); -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 13; -fx-background-radius: 8; -fx-alignment: CENTER_LEFT;" prefWidth="250.0"/>
+            </VBox>
+       
+            <Region VBox.vgrow="ALWAYS"/>
+       
+            <VBox style="-fx-padding: 15;">
+                <Button text="  Deconnexion" onAction="#handleDeconnexion" style="-fx-background-color: transparent; -fx-text-fill: #ff6b6b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: rgba(255, 107, 107, 0.5); -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12; -fx-alignment: CENTER;" prefWidth="250.0">
+                    <tooltip>
+                        <Tooltip text="Se deconnecter"/>
+                    </tooltip>
+                </Button>
+            </VBox>
+       
+        </VBox>
+    </left>
+    
+    
+    <center>
+        <VBox style="-fx-background-color: #f8f9fc;">
+            
+            
+            <HBox alignment="CENTER" 
+                  style="-fx-background-color: white;
+                         -fx-padding: 30 20;
+                         -fx-border-color: #e8eaf0;
+                         -fx-border-width: 0 0 1 0;"
+                  spacing="15">
+                
+                <VBox alignment="CENTER" spacing="3">
+                    <Label text="Tableau de Bord" 
+                           style="-fx-text-fill: #1a1a2e; 
+                                  -fx-font-size: 32px; 
+                                  -fx-font-weight: bold;"/>
+                    <Label text="Bienvenue à FormaNova" 
+                           style="-fx-text-fill: #6c757d; 
+                                  -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+            
+            
+            <ScrollPane fitToWidth="true" fitToHeight="true"
+                       style="-fx-background-color: #f8f9fc;
+                              -fx-background: #f8f9fc;">
+                <VBox.vgrow>ALWAYS</VBox.vgrow>
+                
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    
+                    
+                    <VBox spacing="12">
+                        <HBox spacing="12" alignment="TOP_CENTER">
+                            
+                           
+                            <VBox alignment="TOP_CENTER" spacing="10"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 12;
+                                         -fx-padding: 20;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);"
+                                  HBox.hgrow="ALWAYS">
+                                
+                                <Label text="👥" style="-fx-font-size: 32px;"/>
+                                
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Label text="RH" 
+                                           style="-fx-text-fill: #1a1a2e;
+                                                  -fx-font-size: 12px;
+                                                  -fx-font-weight: bold;"/>
+                                    <Label text="Personnel" 
+                                           style="-fx-text-fill: #6c757d;
+                                                  -fx-font-size: 9px;"
+                                           wrapText="true"/>
+                                </VBox>
+                                
+                                <Button text="Accéder"
+                                        onAction="#handleRessourcesHumaines"
+                                        style="-fx-background-color: #3498db;
+                                               -fx-text-fill: white;
+                                               -fx-font-size: 9px;
+                                               -fx-font-weight: 600;
+                                               -fx-cursor: hand;
+                                               -fx-background-radius: 5;
+                                               -fx-padding: 6 16;
+                                               -fx-border-width: 0;"/>
+                            </VBox>
+                            
+                            
+                            <VBox alignment="TOP_CENTER" spacing="10"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 12;
+                                         -fx-padding: 20;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);"
+                                  HBox.hgrow="ALWAYS">
+                                
+                                <Label text="💰" style="-fx-font-size: 32px;"/>
+                                
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Label text="Finance" 
+                                           style="-fx-text-fill: #1a1a2e;
+                                                  -fx-font-size: 12px;
+                                                  -fx-font-weight: bold;"/>
+                                    <Label text="Budgets" 
+                                           style="-fx-text-fill: #6c757d;
+                                                  -fx-font-size: 9px;"
+                                           wrapText="true"/>
+                                </VBox>
+                                
+                                <Button text="Accéder"
+                                        onAction="#handleRessourcesFinancieres"
+                                        style="-fx-background-color: #27ae60;
+                                               -fx-text-fill: white;
+                                               -fx-font-size: 9px;
+                                               -fx-font-weight: 600;
+                                               -fx-cursor: hand;
+                                               -fx-background-radius: 5;
+                                               -fx-padding: 6 16;
+                                               -fx-border-width: 0;"/>
+                            </VBox>
+                        </HBox>
+                        
+                        <HBox spacing="12" alignment="TOP_CENTER">
+                            
+                            
+                            <VBox alignment="TOP_CENTER" spacing="10"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 12;
+                                         -fx-padding: 20;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);"
+                                  HBox.hgrow="ALWAYS">
+                                
+                                <Label text="📚" style="-fx-font-size: 32px;"/>
+                                
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Label text="Pédagogie" 
+                                           style="-fx-text-fill: #1a1a2e;
+                                                  -fx-font-size: 12px;
+                                                  -fx-font-weight: bold;"/>
+                                    <Label text="Formations" 
+                                           style="-fx-text-fill: #6c757d;
+                                                  -fx-font-size: 9px;"
+                                           wrapText="true"/>
+                                </VBox>
+                                
+                                <Button text="Accéder"
+                                        onAction="#handleRessourcesPedagogiques"
+                                        style="-fx-background-color: #e67e22;
+                                               -fx-text-fill: white;
+                                               -fx-font-size: 9px;
+                                               -fx-font-weight: 600;
+                                               -fx-cursor: hand;
+                                               -fx-background-radius: 5;
+                                               -fx-padding: 6 16;
+                                               -fx-border-width: 0;"/>
+                            </VBox>
+                            
+                           
+                            <VBox alignment="TOP_CENTER" spacing="10"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 12;
+                                         -fx-padding: 20;
+                                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);"
+                                  HBox.hgrow="ALWAYS">
+                                
+                                <Label text="📅" style="-fx-font-size: 32px;"/>
+                                
+                                <VBox alignment="CENTER" spacing="5">
+                                    <Label text="Planning" 
+                                           style="-fx-text-fill: #1a1a2e;
+                                                  -fx-font-size: 12px;
+                                                  -fx-font-weight: bold;"/>
+                                    <Label text="Emploi du temps" 
+                                           style="-fx-text-fill: #6c757d;
+                                                  -fx-font-size: 9px;"
+                                           wrapText="true"/>
+                                </VBox>
+                                
+                                <Button text="Accéder"
+                                        onAction="#handleEmploiTemps"
+                                        style="-fx-background-color: #5e72e4;
+                                               -fx-text-fill: white;
+                                               -fx-font-size: 9px;
+                                               -fx-font-weight: 600;
+                                               -fx-cursor: hand;
+                                               -fx-background-radius: 5;
+                                               -fx-padding: 6 16;
+                                               -fx-border-width: 0;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                    
+                  
+                    <VBox spacing="10"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);">
+                        
+                        <Label text="Statistiques" 
+                               style="-fx-text-fill: #1a1a2e;
+                                      -fx-font-size: 13px;
+                                      -fx-font-weight: bold;"/>
+                        
+                        <VBox spacing="10">
+                            
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Circle radius="5" fill="#3498db"/>
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label text="Formations" style="-fx-text-fill: #6c757d; -fx-font-size: 9px;"/>
+                                    <Label text="24" style="-fx-text-fill: #1a1a2e; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                                </VBox>
+                            </HBox>
+                            
+                          
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Circle radius="5" fill="#27ae60"/>
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label text="Apprenants" style="-fx-text-fill: #6c757d; -fx-font-size: 9px;"/>
+                                    <Label text="342" style="-fx-text-fill: #1a1a2e; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                                </VBox>
+                            </HBox>
+                            
+                           
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Circle radius="5" fill="#e67e22"/>
+                                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                    <Label text="Formateurs" style="-fx-text-fill: #6c757d; -fx-font-size: 9px;"/>
+                                    <Label text="18" style="-fx-text-fill: #1a1a2e; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                    
+                </VBox>
+            </ScrollPane>
+            
+        </VBox>
+    </center>
+    
+
+    <bottom>
+        <HBox style="-fx-background-color: white;
+                     -fx-border-color: #e8eaf0;
+                     -fx-border-width: 1 0 0 0;
+                     -fx-padding: 8 15;"
+              spacing="15"
+              alignment="CENTER_LEFT">
+            
+            <HBox spacing="6" alignment="CENTER">
+                <Circle radius="3" fill="#27ae60"/>
+                <Label text="Connecté" style="-fx-text-fill: #27ae60; -fx-font-size: 9px; -fx-font-weight: 600;"/>
+            </HBox>
+            
+            <Separator orientation="VERTICAL" prefHeight="10" style="-fx-background-color: #e8eaf0;"/>
+            
+            <Label text="FormaNova © 2025" style="-fx-text-fill: #6c757d; -fx-font-size: 9px;"/>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Label text="v1.0.0" style="-fx-text-fill: #95a5a6; -fx-font-size: 9px;"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

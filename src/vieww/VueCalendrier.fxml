@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.VueCalendrierController"
+            prefHeight="600" 
+            prefWidth="600"
+            style="-fx-background-color: #f8fafc;">
+
+   
+    <top>
+        <VBox spacing="0">
+          
+            <HBox alignment="CENTER_LEFT" spacing="20" 
+                  style="-fx-background-color: #34495e; -fx-padding: 20 30;">
+                <Button fx:id="btnRetour" 
+                        text="← Retour"
+                        onAction="#retourEmploisTemps"
+                        style="-fx-background-color: rgba(255,255,255,0.15);
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-font-size: 13px;
+                               -fx-padding: 12 24;
+                               -fx-cursor: hand;
+                               -fx-background-radius: 6;
+                               -fx-border-color: rgba(255,255,255,0.3);
+                               -fx-border-width: 1;
+                               -fx-border-radius: 6;"/>
+                
+                <Line startX="0" startY="0" endX="0" endY="30" 
+                      stroke="rgba(255,255,255,0.3)" strokeWidth="2"/>
+                
+                <Label text="Vue Calendrier" 
+                       style="-fx-text-fill: white;
+                              -fx-font-size: 22px;
+                              -fx-font-weight: bold;"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- Navigation mois -->
+                <HBox spacing="12" alignment="CENTER">
+                    <Button fx:id="btnMoisPrecedent" 
+                            text="◄"
+                            onAction="#moisPrecedent"
+                            style="-fx-background-color: rgba(255,255,255,0.15);
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 16px;
+                                   -fx-font-weight: bold;
+                                   -fx-cursor: hand;
+                                   -fx-border-color: rgba(255,255,255,0.3);
+                                   -fx-border-width: 1;
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;
+                                   -fx-padding: 8 14;"/>
+                    
+                    <VBox alignment="CENTER" spacing="2" style="-fx-min-width: 160;">
+                        <Label fx:id="lblMoisAnnee" 
+                               text="Décembre 2024" 
+                               style="-fx-text-fill: white;
+                                      -fx-font-size: 16px;
+                                      -fx-font-weight: bold;"/>
+                        <Label fx:id="lblSemaine" 
+                               text="Semaine 48" 
+                               style="-fx-text-fill: rgba(255,255,255,0.7);
+                                      -fx-font-size: 10px;"/>
+                    </VBox>
+                    
+                    <Button fx:id="btnMoisSuivant" 
+                            text="►"
+                            onAction="#moisSuivant"
+                            style="-fx-background-color: rgba(255,255,255,0.15);
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 16px;
+                                   -fx-font-weight: bold;
+                                   -fx-cursor: hand;
+                                   -fx-border-color: rgba(255,255,255,0.3);
+                                   -fx-border-width: 1;
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;
+                                   -fx-padding: 8 14;"/>
+                    
+                    <Button text="Aujourd'hui"
+                            onAction="#allerAujourdhui"
+                            style="-fx-background-color: #3498db;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 12px;
+                                   -fx-font-weight: bold;
+                                   -fx-cursor: hand;
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;
+                                   -fx-padding: 8 16;"/>
+                </HBox>
+            </HBox>
+            
+            <!-- Onglets de navigation -->
+            <HBox spacing="0" alignment="CENTER_LEFT" 
+                  style="-fx-background-color: white; -fx-padding: 0;">
+                <Button text=" Vue Tableau"
+                        onAction="#retourEmploisTemps" 
+                        style="-fx-background-color: white;
+                               -fx-text-fill: #7f8c8d;
+                               -fx-font-weight: bold;
+                               -fx-font-size: 11px;
+                               -fx-padding: 12 20;
+                               -fx-border-width: 0 0 1 0;
+                               -fx-border-color: #e0e0e0;
+                               -fx-background-radius: 0;
+                               -fx-cursor: hand;"/>
+                
+                <Button text=" Vue Calendrier" 
+                        style="-fx-background-color: white;
+                               -fx-text-fill: #34495e;
+                               -fx-font-weight: bold;
+                               -fx-font-size: 11px;
+                               -fx-padding: 12 20;
+                               -fx-border-width: 0 0 3 0;
+                               -fx-border-color: #3498db;
+                               -fx-background-radius: 0;
+                               -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc;">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                
+                <!-- Grille du calendrier -->
+                <VBox spacing="0" 
+                      style="-fx-background-color: white;
+                             -fx-border-color: #e0e0e0;
+                             -fx-border-width: 1;
+                             -fx-border-radius: 8;
+                             -fx-background-radius: 8;">
+                    
+                    <!-- En-têtes des jours -->
+                    <GridPane fx:id="gridJoursSemaine" 
+                              style="-fx-background-color: #f8f9fa;
+                                     -fx-border-color: transparent;
+                                     -fx-border-width: 0 0 2 0;
+                                     -fx-border-radius: 8 8 0 0;
+                                     -fx-background-radius: 8 8 0 0;
+                                     -fx-padding: 12;">
+                    </GridPane>
+                    
+                    <!-- Grille des jours -->
+                    <GridPane fx:id="gridCalendrier" 
+                              style="-fx-background-color: white;
+                                     -fx-padding: 8;
+                                     -fx-border-radius: 0 0 8 8;
+                                     -fx-background-radius: 0 0 8 8;">
+                    </GridPane>
+                </VBox>
+                
+                <!-- Panneau détails du jour sélectionné -->
+                <VBox fx:id="panneauDetailsJour" 
+                      visible="false"
+                      spacing="12"
+                      style="-fx-background-color: white;
+                             -fx-border-color: #e0e0e0;
+                             -fx-border-width: 1;
+                             -fx-border-radius: 8;
+                             -fx-background-radius: 8;
+                             -fx-padding: 15;
+                             -fx-max-height: 350;">
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="📋" style="-fx-font-size: 18px;"/>
+                        <Label fx:id="lblDateSelectionnee" 
+                               text="Lundi 2 Décembre 2024" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-size: 14px;
+                                      -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="✖" 
+                                onAction="#fermerDetails"
+                                style="-fx-background-color: transparent;
+                                       -fx-text-fill: #7f8c8d;
+                                       -fx-font-size: 14px;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+                    
+                    <Separator style="-fx-background-color: #e0e0e0;"/>
+                    
+                    <ScrollPane fitToWidth="true" 
+                                prefHeight="250"
+                                style="-fx-background: transparent; 
+                                       -fx-background-color: transparent;
+                                       -fx-border-color: transparent;">
+                        <VBox fx:id="listeSeancesJour" spacing="10"/>
+                    </ScrollPane>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

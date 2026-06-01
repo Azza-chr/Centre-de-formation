@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.GestionEmploisTempsController"
+            prefHeight="600" 
+            prefWidth="900"
+            style="-fx-background-color: #f8fafc;">
+
+    
+    <top>
+        <VBox spacing="0">
+            <!-- Barre supérieure avec retour -->
+            <HBox alignment="CENTER_LEFT" spacing="20" 
+                  style="-fx-background-color: #34495e; -fx-padding: 20 30;">
+                <Button fx:id="btnRetourDashboard" 
+                        text="← Retour"
+                        style="-fx-background-color: rgba(255,255,255,0.15);
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-font-size: 13px;
+                               -fx-padding: 12 24;
+                               -fx-cursor: hand;
+                               -fx-background-radius: 6;
+                               -fx-border-color: rgba(255,255,255,0.3);
+                               -fx-border-width: 1;
+                               -fx-border-radius: 6;"/>
+                
+                <Line startX="0" startY="0" endX="0" endY="30" 
+                      stroke="rgba(255,255,255,0.3)" strokeWidth="2"/>
+                
+                <Label text="Gestion des Emplois du Temps" 
+                       style="-fx-text-fill: white;
+                              -fx-font-size: 22px;
+                              -fx-font-weight: bold;"/>
+            </HBox>
+            
+            <!-- Onglets de navigation -->
+            <HBox spacing="0" alignment="CENTER_LEFT" 
+                  style="-fx-background-color: white; -fx-padding: 0;">
+                <Button text=" Vue Tableau" 
+                        style="-fx-background-color: white;
+                               -fx-text-fill: #34495e;
+                               -fx-font-weight: bold;
+                               -fx-font-size: 11px;
+                               -fx-padding: 12 20;
+                               -fx-border-width: 0 0 3 0;
+                               -fx-border-color: #3498db;
+                               -fx-background-radius: 0;
+                               -fx-cursor: hand;"/>
+                
+                <Button text=" Vue Calendrier"
+                        onAction="#afficherVueCalendrier" 
+                        style="-fx-background-color: white;
+                               -fx-text-fill: #7f8c8d;
+                               -fx-font-weight: bold;
+                               -fx-font-size: 11px;
+                               -fx-padding: 12 20;
+                               -fx-border-width: 0 0 1 0;
+                               -fx-border-color: #e0e0e0;
+                               -fx-background-radius: 0;
+                               -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+        <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc;">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <HBox spacing="12" alignment="CENTER">
+                    <!-- Total séances -->
+                    <VBox spacing="8" 
+                          style="-fx-background-color: white;
+                                 -fx-padding: 16;
+                                 -fx-background-radius: 8;
+                                 -fx-border-color: #e0e0e0;
+                                 -fx-border-width: 1;
+                                 -fx-border-radius: 8;"
+                          HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER" spacing="8">
+                            <Label text="📚" style="-fx-font-size: 18px;"/>
+                            <Label text="Total Séances" 
+                                   style="-fx-text-fill: #7f8c8d;
+                                          -fx-font-size: 10px;
+                                          -fx-font-weight: bold;"/>
+                        </HBox>
+                        <Label fx:id="lblNombreSeances" 
+                               text="0" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-size: 20px;
+                                      -fx-font-weight: bold;
+                                      -fx-alignment: CENTER;"/>
+                    </VBox>
+                    
+                    <!-- Heures totales -->
+                    <VBox spacing="8" 
+                          style="-fx-background-color: white;
+                                 -fx-padding: 16;
+                                 -fx-background-radius: 8;
+                                 -fx-border-color: #e0e0e0;
+                                 -fx-border-width: 1;
+                                 -fx-border-radius: 8;"
+                          HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER" spacing="8">
+                            <Label text="⏰" style="-fx-font-size: 18px;"/>
+                            <Label text="Heures Total" 
+                                   style="-fx-text-fill: #7f8c8d;
+                                          -fx-font-size: 10px;
+                                          -fx-font-weight: bold;"/>
+                        </HBox>
+                        <Label fx:id="lblHeuresTotal" 
+                               text="0h" 
+                               style="-fx-text-fill: #3498db;
+                                      -fx-font-size: 20px;
+                                      -fx-font-weight: bold;
+                                      -fx-alignment: CENTER;"/>
+                    </VBox>
+                    
+                    <!-- Emploi actif -->
+                    <VBox spacing="8" 
+                          style="-fx-background-color: white;
+                                 -fx-padding: 16;
+                                 -fx-background-radius: 8;
+                                 -fx-border-color: #e0e0e0;
+                                 -fx-border-width: 1;
+                                 -fx-border-radius: 8;"
+                          HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER" spacing="8">
+                            <Label text="📋" style="-fx-font-size: 18px;"/>
+                            <Label text="Emploi Actif" 
+                                   style="-fx-text-fill: #7f8c8d;
+                                          -fx-font-size: 10px;
+                                          -fx-font-weight: bold;"/>
+                        </HBox>
+                        <ComboBox fx:id="comboEmploiDuTemps" 
+                                  promptText="Sélectionner"
+                                  style="-fx-background-color: #f8f9fa;
+                                         -fx-font-size: 11px;
+                                         -fx-border-color: #e0e0e0;
+                                         -fx-border-width: 1;
+                                         -fx-border-radius: 4;
+                                         -fx-background-radius: 4;
+                                         -fx-padding: 6;"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0;">
+                    <Button text="➕ Nouveau EDT"
+                            onAction="#creerNouvelEmploiDuTemps"
+                            style="-fx-background-color: #3498db;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 11px;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 10 18;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 6;"/>
+                    
+                    <Button text="➕ Ajouter Séance"
+                            onAction="#ajouterSeance"
+                            style="-fx-background-color: #27ae60;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 11px;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 10 18;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 6;"/>
+                    
+                    <Button text="✏️ Modifier"
+                            onAction="#modifierSeance"
+                            style="-fx-background-color: #f39c12;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 11px;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 10 18;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 6;"/>
+                    
+                    <Button text="🗑️ Supprimer"
+                            onAction="#supprimerSeance"
+                            style="-fx-background-color: #e74c3c;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 11px;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 10 18;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 6;"/>
+                    
+                    <Region HBox.hgrow="ALWAYS"/>
+                    
+                    <Button text="📄 Export PDF"
+                            onAction="#exporterPDF"
+                            style="-fx-background-color: #95a5a6;
+                                   -fx-text-fill: white;
+                                   -fx-font-size: 11px;
+                                   -fx-font-weight: bold;
+                                   -fx-padding: 10 18;
+                                   -fx-cursor: hand;
+                                   -fx-background-radius: 6;"/>
+                </HBox>
+                <HBox spacing="12" style="-fx-padding: 5 0;">
+                    <TextField fx:id="txtRecherche" 
+                               promptText="🔍 Rechercher par ID, cours, salle..."
+                               style="-fx-padding: 12;
+                                      -fx-font-size: 11px;
+                                      -fx-border-radius: 6;
+                                      -fx-border-color: #e0e0e0;
+                                      -fx-border-width: 1;
+                                      -fx-background-color: white;"
+                               HBox.hgrow="ALWAYS"/>
+                    
+                    <ComboBox fx:id="comboFiltreFormation" 
+                              promptText="Formation"
+                              prefWidth="150"
+                              style="-fx-background-color: white;
+                                     -fx-font-size: 11px;
+                                     -fx-border-color: #e0e0e0;
+                                     -fx-border-width: 1;
+                                     -fx-border-radius: 6;
+                                     -fx-background-radius: 6;"/>
+                    
+                    <ComboBox fx:id="comboFiltreSalle" 
+                              promptText="Salle"
+                              prefWidth="120"
+                              style="-fx-background-color: white;
+                                     -fx-font-size: 11px;
+                                     -fx-border-color: #e0e0e0;
+                                     -fx-border-width: 1;
+                                     -fx-border-radius: 6;
+                                     -fx-background-radius: 6;"/>
+                    
+                    <Button text="🔄"
+                            onAction="#reinitialiserFiltres"
+                            style="-fx-background-color: white;
+                                   -fx-text-fill: #7f8c8d;
+                                   -fx-font-size: 14px;
+                                   -fx-padding: 10 14;
+                                   -fx-cursor: hand;
+                                   -fx-border-color: #e0e0e0;
+                                   -fx-border-width: 1;
+                                   -fx-border-radius: 6;
+                                   -fx-background-radius: 6;"/>
+                </HBox>
+                
+                <VBox spacing="10" 
+                      style="-fx-background-color: white;
+                             -fx-padding: 15;
+                             -fx-background-radius: 8;
+                             -fx-border-color: #e0e0e0;
+                             -fx-border-width: 1;
+                             -fx-border-radius: 8;">
+                    
+                    <Label text="📋 Liste des Séances" 
+                           style="-fx-text-fill: #2c3e50;
+                                  -fx-font-size: 14px;
+                                  -fx-font-weight: bold;"/>
+                    
+                   
+                    <HBox style="-fx-background-color: #f8f9fa;
+                                 -fx-padding: 10;
+                                 -fx-background-radius: 4;">
+                        <Label text="ID" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 45;
+                                      -fx-max-width: 45;"/>
+                        <Label text="Cours" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 120;
+                                      -fx-max-width: 120;"/>
+                        <Label text="Formation" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 100;
+                                      -fx-max-width: 100;"/>
+                        <Label text="Début" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 120;
+                                      -fx-max-width: 120;"/>
+                        <Label text="Fin" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 120;
+                                      -fx-max-width: 120;"/>
+                        <Label text="Durée" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 70;
+                                      -fx-max-width: 70;"/>
+                        <Label text="Salle" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;
+                                      -fx-min-width: 80;
+                                      -fx-max-width: 80;"/>
+                        <Label text="Actions" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-weight: bold;
+                                      -fx-font-size: 10px;"/>
+                    </HBox>
+                    
+                  
+                    <TableView fx:id="tableSeances" 
+                               prefHeight="300"
+                               style="-fx-background-color: white;
+                                      -fx-border-color: transparent;
+                                      -fx-font-size: 10px;">
+                        <columns>
+                            <TableColumn fx:id="colSeanceId" 
+                                         text="ID" 
+                                         prefWidth="45"
+                                         style="-fx-alignment: CENTER;"/>
+                            
+                            <TableColumn fx:id="colSeanceCours" 
+                                         text="Cours" 
+                                         prefWidth="120"/>
+                            
+                            <TableColumn fx:id="colSeanceFormation" 
+                                         text="Formation" 
+                                         prefWidth="100"/>
+                            
+                            <TableColumn fx:id="colSeanceDebut" 
+                                         text="Début" 
+                                         prefWidth="120"
+                                         style="-fx-alignment: CENTER;"/>
+                            
+                            <TableColumn fx:id="colSeanceFin" 
+                                         text="Fin" 
+                                         prefWidth="120"
+                                         style="-fx-alignment: CENTER;"/>
+                            
+                            <TableColumn fx:id="colSeanceDuree" 
+                                         text="Durée" 
+                                         prefWidth="70"
+                                         style="-fx-alignment: CENTER;"/>
+                            
+                            <TableColumn fx:id="colSeanceSalle" 
+                                         text="Salle" 
+                                         prefWidth="80"
+                                         style="-fx-alignment: CENTER;"/>
+                            
+                            <TableColumn fx:id="colSeanceFormateur" 
+                                         text="Formateur" 
+                                         prefWidth="100"
+                                         style="-fx-alignment: CENTER;"/>
+                        </columns>
+                        
+                        <placeholder>
+                            <VBox alignment="CENTER" spacing="10">
+                                <Label text="📅" style="-fx-font-size: 40px; -fx-opacity: 0.3;"/>
+                                <Label text="Aucune séance" 
+                                       style="-fx-text-fill: #7f8c8d;
+                                              -fx-font-size: 13px;
+                                              -fx-font-weight: bold;"/>
+                                <Label text="Sélectionnez un emploi du temps" 
+                                       style="-fx-text-fill: #95a5a6;
+                                              -fx-font-size: 11px;"/>
+                            </VBox>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+                
+              
+                <VBox fx:id="panneauDetailsSeance" 
+                      spacing="12"
+                      visible="false"
+                      style="-fx-background-color: #ecf0f1;
+                             -fx-border-color: #bdc3c7;
+                             -fx-border-width: 1;
+                             -fx-border-radius: 8;
+                             -fx-background-radius: 8;
+                             -fx-padding: 15;">
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="📋 Détails de la séance" 
+                               style="-fx-text-fill: #2c3e50;
+                                      -fx-font-size: 13px;
+                                      -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="✖" 
+                                onAction="#fermerDetailsSeance"
+                                style="-fx-background-color: transparent;
+                                       -fx-text-fill: #7f8c8d;
+                                       -fx-font-size: 14px;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
+                    
+                    <GridPane hgap="15" vgap="10">
+                        <Label text="ID:" 
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblDetailId" text="-" 
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <Label text="Cours:" 
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"
+                               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblDetailCours" text="-" 
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        
+                        <Label text="Formation:" 
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblDetailFormation" text="-" 
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold;"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                        
+                        <Label text="Horaire:" 
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"
+                               GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblDetailHoraire" text="-" 
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold;"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                        
+                        <Label text="Salle:" 
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"
+                               GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblDetailSalle" text="-" 
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold;"
+                               GridPane.columnIndex="5" GridPane.rowIndex="0"/>
+                        
+                        <Label text="Formateur:" 
+                               style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"
+                               GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblDetailFormateur" text="-" 
+                               style="-fx-text-fill: #2c3e50; -fx-font-size: 11px; -fx-font-weight: bold;"
+                               GridPane.columnIndex="5" GridPane.rowIndex="1"/>
+                    </GridPane>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
